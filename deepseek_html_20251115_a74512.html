@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hire Test Weights Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(41, 128, 185, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(39, 174, 96, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #e0e0e0;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .header-light-effect {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 100%);
+            animation: headerLight 20s infinite linear;
+            z-index: 1;
+        }
+        
+        @keyframes headerLight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .company-tagline {
+            font-size: 0.9rem;
+            color: #a0c8ff;
+            font-style: italic;
+        }
+        
+        .app-title {
+            font-size: 2.2rem;
+            text-align: center;
+            flex: 1;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .close-button-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 3;
+        }
+        
+        #closeAppBtn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        #closeAppBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        #closeAppBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        #closeAppBtn:hover::before {
+            left: 100%;
+        }
+        
+        .main-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #1e1e2e 0%, #252542 100%);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            margin-bottom: 25px;
+            display: none;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #27ae60, #e74c3c, #f39c12);
+        }
+        
+        .card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ccc;
+        }
+        
+        input, select, button {
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 16px;
+            background: rgba(30, 30, 46, 0.7);
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+            background: rgba(40, 40, 60, 0.7);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn-warning:hover {
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+        }
+        
+        .btn-info:hover {
+            box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-group button {
+            flex: 1;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3498db, #27ae60, #e74c3c, #f39c12);
+        }
+        
+        th:hover {
+            background: linear-gradient(135deg, #34495e 0%, #3d566e 100%);
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        tr.selected {
+            background: rgba(30, 58, 95, 0.5) !important;
+        }
+        
+        .asset-group-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .asset-group-header:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%) !important;
+        }
+        
+        .group-toggle {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 3px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .asset-group-header.collapsed .group-toggle::after {
+            content: '+';
+        }
+        
+        .asset-group-header.expanded .group-toggle::after {
+            content: '−';
+        }
+        
+        .asset-detail-row {
+            transition: all 0.3s ease;
+        }
+        
+        .asset-detail-row.collapsed {
+            display: none;
+        }
+        
+        .status-available {
+            color: #27ae60;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+        }
+        
+        .status-on-hire {
+            color: #f39c12;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-buttons button {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        
+        .status-bar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .status-error {
+            background: linear-gradient(135deg, #4a1a1a 0%, #5c2121 100%);
+            color: #e74c3c;
+        }
+        
+        .status-success {
+            background: linear-gradient(135deg, #1a3a1a 0%, #215c21 100%);
+            color: #27ae60;
+        }
+        
+        .status-info {
+            background: linear-gradient(135deg, #1a2a3a 0%, #213b5c 100%);
+            color: #3498db;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+        }
+        
+        .empty-state p {
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tab:hover::before {
+            left: 100%;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+            border-color: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #252542;
+            margin-bottom: -1px;
+        }
+        
+        .tab-content {
+            display: none;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .asset-history-list {
+            margin-bottom: 25px;
+        }
+        
+        .asset-history-item {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #2d2d42 0%, #353556 100%);
+            border-radius: 8px;
+            cursor: pointer;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .asset-history-item:hover {
+            background: linear-gradient(135deg, #353556 0%, #3d3d66 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .asset-history-item.active {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        
+        .history-detail-table {
+            margin-top: 15px;
+            width: 100%;
+            display: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .history-detail-table.active {
+            display: table;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .expand-icon {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-buttons button {
+            padding: 10px 20px;
+        }
+        
+        /* UPDATED: Active filter button styles */
+        .filter-buttons button.active {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%) !important;
+            color: white;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .filter-buttons button.active:hover {
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.5);
+        }
+        
+        .days-hired {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2a4a7f 100%);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #3498db;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.3);
+        }
+        
+        /* Asset count badges */
+        .asset-count-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.8em;
+            margin-left: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* UPDATED: Background color for current assets section */
+        #assetsTab {
+            background: linear-gradient(135deg, #1a1a2a 0%, #202040 100%);
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        #assetsTab h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        #assetsTableContainer {
+            background: linear-gradient(135deg, #1e1e2e 0%, #252542 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .designer-credit {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .so-search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+        
+        .so-search-container input {
+            flex: 1;
+        }
+        
+        .back-button {
+            margin-bottom: 20px;
+        }
+        
+        /* Archives Section */
+        #archivesTab {
+            background: linear-gradient(135deg, #1a1a2a 0%, #202040 100%);
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        #archivesTab h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        #archivesTableContainer {
+            background: linear-gradient(135deg, #1e1e2e 0%, #252542 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .archived-asset {
+            background: linear-gradient(135deg, #2d2d42 0%, #353556 100%);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .archived-asset:hover {
+            background: linear-gradient(135deg, #353556 0%, #3d3d66 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Circular Stats */
+        .circular-stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .circular-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 180px;
+        }
+        
+        .circular-progress {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color) calc(var(--percentage) * 1%), #2d3748 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .circular-progress::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #1e1e2e 0%, #252542 100%);
+            border-radius: 50%;
+        }
+        
+        .circular-value {
+            position: relative;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .circular-label {
+            margin-top: 15px;
+            text-align: center;
+            color: #ccc;
+            font-weight: 600;
+        }
+        
+        .circular-days {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        /* Export Popup Modal */
+        .export-modal, .close-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .export-modal.active, .close-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .export-modal-content, .close-modal-content {
+            background: linear-gradient(135deg, #2d2d42 0%, #353556 100%);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .export-modal-content::before, .close-modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #27ae60, #e74c3c, #f39c12);
+        }
+        
+        .export-modal-content h3, .close-modal-content h3 {
+            color: #3498db;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .export-modal-content p, .close-modal-content p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .export-modal-content .file-info, .close-modal-content .file-info {
+            background: rgba(26, 58, 90, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .export-modal-actions, .close-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+            gap: 15px;
+        }
+        
+        .close-modal-content h3 {
+            color: #e74c3c;
+        }
+        
+        .close-modal-content .file-info {
+            background: rgba(58, 26, 26, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row, .btn-group {
+                flex-direction: column;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .history-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+            }
+            
+            .app-title {
+                font-size: 1.8rem;
+            }
+            
+            .so-search-container {
+                flex-direction: column;
+            }
+            
+            .data-buttons {
+                flex-direction: column;
+            }
+            
+            .export-modal-content, .close-modal-content {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .main-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .main-buttons button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .circular-stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-light-effect"></div>
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="brand-text">
+                        <div class="company-name">Hendrik Veder Group</div>
+                        <div class="company-tagline">The Force of Smart Connection</div>
+                    </div>
+                </div>
+                <h1 class="app-title">Hire Test Weights Tracker</h1>
+            </div>
+            <div class="close-button-container">
+                <button id="closeAppBtn">CLOSE</button>
+            </div>
+        </header>
+        
+        <div class="main-buttons">
+            <button id="showAssetFormBtn" class="btn-success">Add/Edit Asset</button>
+            <button id="importAssetsBtn" class="btn-info">Import Default Assets</button>
+            <button id="exportDataBtn" class="btn-warning">Export Data</button>
+            <button id="importDataBtn" class="btn-secondary">Import Data</button>
+        </div>
+        
+        <main>
+            <section id="assetFormCard" class="card">
+                <h2>Add/Edit Asset</h2>
+                <form id="assetForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assetName">Asset Name *</label>
+                            <input type="text" id="assetName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assetId">Asset ID *</label>
+                            <input type="text" id="assetId" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hireStartDate">Hire Start Date</label>
+                            <input type="date" id="hireStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="offHireDate">Off Hire Date</label>
+                            <input type="date" id="offHireDate">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="soNumber">SO Number</label>
+                            <input type="text" id="soNumber">
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" id="addAssetBtn" class="btn-success">Add Asset</button>
+                        <button type="button" id="updateAssetBtn" class="btn-warning">Update Asset</button>
+                        <button type="button" id="clearFormBtn" class="btn-secondary">Clear Form</button>
+                        <button type="button" id="offHireBtn" class="btn-info">Mark as Off-Hired</button>
+                    </div>
+                </form>
+            </section>
+            
+            <section class="card active" id="mainContentCard">
+                <div class="tabs">
+                    <div class="tab active" data-tab="assets">Current Assets</div>
+                    <div class="tab" data-tab="history">Hire History</div>
+                    <div class="tab" data-tab="yearlyStats">Yearly Hire Stats</div>
+                    <div class="tab" data-tab="archives">Archives</div>
+                </div>
+                
+                <div id="assetsTab" class="tab-content active">
+                    <h2>Assets Available for Hire</h2>
+                    <div class="filter-buttons" id="assetFilterButtons">
+                        <!-- Filter buttons will be added dynamically -->
+                    </div>
+                    <div id="assetsTableContainer">
+                        <table id="assetsTable">
+                            <thead>
+                                <tr>
+                                    <th>Asset ID</th>
+                                    <th>Name</th>
+                                    <th>Hire Start</th>
+                                    <th>Off Hire</th>
+                                    <th>SO Number</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetsTableBody">
+                                <!-- Assets will be populated here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div id="emptyState" class="empty-state">
+                            <p>No assets found. Add your first asset to get started!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="historyTab" class="tab-content">
+                    <h2>Hire History</h2>
+                    
+                    <!-- SO Search Section -->
+                    <div class="so-search-container" id="soSearchContainer">
+                        <input type="text" id="soSearchInput" placeholder="Enter SO Number to search...">
+                        <button id="findSOBtn" class="btn-info">Find SO</button>
+                    </div>
+                    
+                    <!-- Back Button (hidden by default) -->
+                    <div class="back-button" id="backButton" style="display: none;">
+                        <button id="backToHistoryBtn" class="btn-secondary">← Back to Hire History</button>
+                    </div>
+                    
+                    <!-- Main History View -->
+                    <div id="historyMainView">
+                        <div class="asset-history-list" id="assetHistoryList">
+                            <!-- Asset IDs will be listed here -->
+                        </div>
+                        <div id="emptyHistory" class="empty-state">
+                            <p>No hire history found.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- SO Search Results View -->
+                    <div id="soSearchResults" style="display: none;">
+                        <h3>Search Results for SO: <span id="soSearchTerm"></span></h3>
+                        <div class="asset-history-list" id="soSearchResultsList">
+                            <!-- SO search results will be populated here -->
+                        </div>
+                        <div id="emptySoSearch" class="empty-state" style="display: none;">
+                            <p>No history found for this SO number.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="yearlyStatsTab" class="tab-content">
+                    <h2>Yearly Hire Statistics</h2>
+                    <div class="filter-buttons" id="yearFilterButtons">
+                        <!-- Year filter buttons will be added dynamically -->
+                    </div>
+                    
+                    <div class="circular-stats-container" id="circularStatsContainer">
+                        <!-- Circular stats will be populated here by JavaScript -->
+                    </div>
+                    
+                    <div id="yearlyStatsContainer">
+                        <table id="yearlyStatsTable">
+                            <thead>
+                                <tr>
+                                    <th>Asset Group</th>
+                                    <th>Total Days Hired</th>
+                                    <th>Number of Hire Periods</th>
+                                    <th>Number of Assets</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearlyStatsBody">
+                                <!-- Yearly stats will be populated here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div id="emptyYearlyStats" class="empty-state">
+                            <p>No hire history found for the selected year.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="archivesTab" class="tab-content">
+                    <h2>Archived Assets</h2>
+                    <div id="archivesTableContainer">
+                        <div id="archivesList">
+                            <!-- Archived assets will be populated here by JavaScript -->
+                        </div>
+                        <div id="emptyArchives" class="empty-state">
+                            <p>No archived assets found.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="status-bar" id="statusBar">
+                Ready to track your hire assets
+            </div>
+        </main>
+        
+        <footer>
+            <div class="designer-credit">
+                * Designed by S.Gnutek 2025 *
+            </div>
+        </footer>
+    </div>
+
+    <!-- Export Confirmation Modal -->
+    <div id="exportModal" class="export-modal">
+        <div class="export-modal-content">
+            <h3>Data Export Confirmation</h3>
+            <p>Your data has been successfully exported!</p>
+            
+            <div class="file-info">
+                <strong>File Name:</strong> <span id="exportFileName">hire_tracker_data.json</span><br>
+                <strong>Export Location:</strong> Your browser's default download folder
+            </div>
+            
+            <p><strong>Important:</strong> To ensure your data is available when you reopen the application:</p>
+            <ul>
+                <li>Move the exported file to the same folder as this application</li>
+                <li>Rename the file to <code>hire_tracker_data.json</code></li>
+            </ul>
+            
+            <div class="export-modal-actions">
+                <button id="exportOkBtn" class="btn-success">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Close App Modal -->
+    <div id="closeModal" class="close-modal">
+        <div class="close-modal-content">
+            <h3>Automatic Data Export</h3>
+            <p>Before closing the application, your data will be automatically exported to ensure it's saved.</p>
+            
+            <div class="file-info">
+                <strong>Export Process:</strong> 
+                <ul>
+                    <li>All current assets and hire history will be exported</li>
+                    <li>Data will be saved as a JSON file</li>
+                    <li>File will be downloaded to your default download location</li>
+                </ul>
+            </div>
+            
+            <p><strong>Important:</strong> To ensure your data is available when you reopen the application:</p>
+            <ul>
+                <li>Move the exported file to the same folder as this application</li>
+                <li>Keep the filename as <code>hire_tracker_data.json</code></li>
+            </ul>
+            
+            <div class="close-modal-actions">
+                <button id="cancelCloseBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmCloseBtn" class="btn-success">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default assets from the Excel file
+        const DEFAULT_ASSETS = [
+            { id: "TLES 5-01", name: "5TE" },
+            { id: "TLES 5-06", name: "5TE" },
+            { id: "TLES 5-09", name: "5TE" },
+            { id: "TLES 5-12", name: "5TE" },
+            { id: "TLES 5-15", name: "5TE" },
+            { id: "TLES 1-01", name: "1TE" },
+            { id: "TLES 1-03", name: "1TE" },
+            { id: "TLES 1-04", name: "1TE" },
+            { id: "TLES 1-06", name: "1TE" },
+            { id: "TLES 1-07", name: "1TE" },
+            { id: "TLES 1-11", name: "1TE" },
+            { id: "TLES 1-18", name: "1TE" },
+            { id: "TLES 1-21", name: "1TE" },
+            { id: "TLES 1-22", name: "1TE" },
+            { id: "TLES 1-24", name: "1TE" },
+            { id: "TLES 1-25", name: "1TE" },
+            { id: "TLES 1-27", name: "1TE" },
+            { id: "TLES 1-30", name: "1TE" },
+            { id: "TLES 1-31", name: "1TE" },
+            { id: "TLES 1-34", name: "1TE" },
+            { id: "TLES 1-36", name: "1TE" },
+            { id: "TLES 1-40", name: "1TE" },
+            { id: "TLES 1-66", name: "1TE" },
+            { id: "TLES 1-67", name: "1TE" },
+            { id: "TLES 1-68", name: "1TE" },
+            { id: "TLES 1-101", name: "1TE" },
+            { id: "TLES 1-102", name: "1TE" },
+            { id: "TW500-6", name: "0.5TE" },
+            { id: "TW 500-5", name: "0.5TE" },
+            { id: "TW250-1", name: "0.25TE" },
+            { id: "TW250-2", name: "0.25TE" },
+            { id: "TLES250-02", name: "0.25TE" },
+            { id: "TL269", name: "12.5TE CRADLE" },
+            { id: "TLS 125-02", name: "0.125TE" }
+        ];
+
+        // Asset Management Class
+        class AssetTracker {
+            constructor() {
+                this.assets = [];
+                this.history = [];
+                this.archives = [];
+                this.selectedAssetId = null;
+                this.currentTab = 'assets';
+                this.expandedHistoryItems = new Set();
+                this.currentFilter = null;
+                this.currentYearFilter = new Date().getFullYear();
+                this.dataFileName = 'hire_tracker_data.json';
+                this.exportModal = document.getElementById('exportModal');
+                this.exportFileName = document.getElementById('exportFileName');
+                this.exportOkBtn = document.getElementById('exportOkBtn');
+                this.closeModal = document.getElementById('closeModal');
+                this.cancelCloseBtn = document.getElementById('cancelCloseBtn');
+                this.confirmCloseBtn = document.getElementById('confirmCloseBtn');
+                this.closeAppBtn = document.getElementById('closeAppBtn');
+                
+                // Track collapsed/expanded state of asset groups
+                this.collapsedGroups = new Set();
+                
+                this.initEventListeners();
+                this.autoImportData();
+                this.setupTabs();
+            }
+            
+            // Auto import data on application start
+            async autoImportData() {
+                try {
+                    // Try to fetch the data file from the same directory
+                    const response = await fetch(this.dataFileName);
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        
+                        // Validate the data structure
+                        if (data.assets && data.history && data.archives) {
+                            this.assets = data.assets;
+                            this.history = data.history;
+                            this.archives = data.archives;
+                            this.showStatus('Data imported automatically from file!', 'success');
+                        } else {
+                            throw new Error('Invalid data file format');
+                        }
+                    } else {
+                        // If file doesn't exist, try to load from localStorage
+                        this.loadFromLocalStorage();
+                        this.showStatus('No data file found. Loaded from browser storage.', 'info');
+                    }
+                } catch (error) {
+                    console.log('Auto import failed:', error);
+                    // If fetch fails, try to load from localStorage
+                    this.loadFromLocalStorage();
+                    this.showStatus('No data file found. Loaded from browser storage.', 'info');
+                }
+                
+                this.renderAssets();
+                this.renderFilterButtons();
+                this.renderHistory();
+                this.renderArchives();
+            }
+            
+            // Load data from localStorage as fallback
+            loadFromLocalStorage() {
+                try {
+                    const storedAssets = localStorage.getItem('hireAssets');
+                    const storedHistory = localStorage.getItem('hireHistory');
+                    const storedArchives = localStorage.getItem('hireArchives');
+                    
+                    this.assets = storedAssets ? JSON.parse(storedAssets) : [];
+                    this.history = storedHistory ? JSON.parse(storedHistory) : [];
+                    this.archives = storedArchives ? JSON.parse(storedArchives) : [];
+                } catch (error) {
+                    console.error('Error loading from localStorage:', error);
+                    this.assets = [];
+                    this.history = [];
+                    this.archives = [];
+                }
+            }
+            
+            // Save data to localStorage
+            saveToLocalStorage() {
+                try {
+                    localStorage.setItem('hireAssets', JSON.stringify(this.assets));
+                    localStorage.setItem('hireHistory', JSON.stringify(this.history));
+                    localStorage.setItem('hireArchives', JSON.stringify(this.archives));
+                    return true;
+                } catch (error) {
+                    console.error('Error saving to localStorage:', error);
+                    return false;
+                }
+            }
+            
+            // Export data to JSON file manually
+            exportData() {
+                const today = new Date();
+                const dateString = today.toISOString().split('T')[0];
+                const fileName = `hire_tracker_data_${dateString}.json`;
+                
+                const data = {
+                    assets: this.assets,
+                    history: this.history,
+                    archives: this.archives,
+                    exportDate: new Date().toISOString(),
+                    version: '1.0'
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                this.showStatus(`Data exported successfully as ${fileName}!`, 'success');
+            }
+            
+            // Perform automatic data export when closing the application
+            performAutoExport() {
+                const today = new Date();
+                const dateString = today.toISOString().split('T')[0];
+                const fileName = `hire_tracker_data_${dateString}.json`;
+                
+                const data = {
+                    assets: this.assets,
+                    history: this.history,
+                    archives: this.archives,
+                    exportDate: new Date().toISOString(),
+                    version: '1.0'
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                // Also save to localStorage as backup
+                this.saveToLocalStorage();
+                
+                return fileName;
+            }
+            
+            // Import data from JSON file
+            importData(file) {
+                const reader = new FileReader();
+                
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        
+                        // Validate the data structure
+                        if (!data.assets || !data.history || !data.archives) {
+                            throw new Error('Invalid data file format');
+                        }
+                        
+                        if (confirm('This will replace all current data. Are you sure?')) {
+                            this.assets = data.assets;
+                            this.history = data.history;
+                            this.archives = data.archives;
+                            
+                            this.saveToLocalStorage();
+                            this.renderAssets();
+                            this.renderFilterButtons();
+                            this.renderHistory();
+                            this.renderYearlyStats();
+                            this.renderArchives();
+                            this.showStatus('Data imported successfully!', 'success');
+                        }
+                    } catch (error) {
+                        console.error('Error importing data:', error);
+                        this.showStatus('Error importing data: Invalid file format', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            }
+            
+            // Create backup
+            createBackup() {
+                this.exportData();
+            }
+            
+            // Download data file for sharing
+            downloadDataFile() {
+                this.exportData();
+            }
+            
+            // Upload data file
+            uploadDataFile() {
+                // Create a file input element if it doesn't exist
+                let fileInput = document.getElementById('fileInput');
+                if (!fileInput) {
+                    fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.id = 'fileInput';
+                    fileInput.className = 'file-input';
+                    fileInput.accept = '.json';
+                    document.body.appendChild(fileInput);
+                    
+                    // Set up event listener for file selection
+                    fileInput.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            this.importData(file);
+                        }
+                        // Reset file input
+                        fileInput.value = '';
+                    });
+                }
+                
+                // Trigger the file input click
+                fileInput.click();
+            }
+            
+            // Import default assets
+            importDefaultAssets() {
+                if (this.assets.length > 0) {
+                    if (!confirm('This will add default assets to your existing list. Continue?')) {
+                        return;
+                    }
+                }
+                
+                let importedCount = 0;
+                
+                DEFAULT_ASSETS.forEach(defaultAsset => {
+                    // Check if asset already exists
+                    const exists = this.assets.some(asset => asset.id === defaultAsset.id);
+                    if (!exists) {
+                        this.assets.push({
+                            id: defaultAsset.id,
+                            name: defaultAsset.name,
+                            hireStartDate: '',
+                            offHireDate: '',
+                            soNumber: '',
+                            status: 'Available'
+                        });
+                        importedCount++;
+                    }
+                });
+                
+                // Sort assets by ID after importing
+                this.sortAssetsById();
+                
+                this.saveToLocalStorage();
+                this.renderAssets();
+                this.renderFilterButtons();
+                this.showStatus(`Imported ${importedCount} new assets successfully!`, 'success');
+            }
+            
+            // Sort assets by ID from smallest to largest
+            sortAssetsById() {
+                this.assets.sort((a, b) => {
+                    // Extract numeric parts for proper numeric sorting
+                    const extractNumber = (id) => {
+                        const match = id.match(/\d+/);
+                        return match ? parseInt(match[0]) : 0;
+                    };
+                    
+                    const numA = extractNumber(a.id);
+                    const numB = extractNumber(b.id);
+                    
+                    if (numA !== numB) {
+                        return numA - numB;
+                    }
+                    
+                    // If numeric parts are equal, sort alphabetically
+                    return a.id.localeCompare(b.id);
+                });
+            }
+            
+            // Setup tab navigation
+            setupTabs() {
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabName = tab.getAttribute('data-tab');
+                        this.switchTab(tabName);
+                    });
+                });
+            }
+            
+            // Switch between tabs
+            switchTab(tabName) {
+                this.currentTab = tabName;
+                
+                // Update tab buttons
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+                
+                // Update tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabName}Tab`).classList.add('active');
+                
+                if (tabName === 'history') {
+                    this.renderHistory();
+                } else if (tabName === 'assets') {
+                    this.renderAssets();
+                } else if (tabName === 'yearlyStats') {
+                    this.renderYearlyStats();
+                } else if (tabName === 'archives') {
+                    this.renderArchives();
+                }
+            }
+            
+            // Toggle asset form visibility and clear form when opening
+            toggleAssetForm() {
+                const assetFormCard = document.getElementById('assetFormCard');
+                const mainContentCard = document.getElementById('mainContentCard');
+                
+                if (assetFormCard.classList.contains('active')) {
+                    assetFormCard.classList.remove('active');
+                    mainContentCard.classList.add('active');
+                } else {
+                    // Clear form only when opening via the header button
+                    this.clearForm();
+                    assetFormCard.classList.add('active');
+                    mainContentCard.classList.remove('active');
+                }
+            }
+            
+            // Initialize event listeners
+            initEventListeners() {
+                // Header buttons
+                document.getElementById('showAssetFormBtn').addEventListener('click', () => this.toggleAssetForm());
+                document.getElementById('importAssetsBtn').addEventListener('click', () => this.importDefaultAssets());
+                document.getElementById('exportDataBtn').addEventListener('click', () => this.exportData());
+                document.getElementById('importDataBtn').addEventListener('click', () => this.uploadDataFile());
+                
+                // Close app button
+                this.closeAppBtn.addEventListener('click', () => this.showCloseModal());
+                this.cancelCloseBtn.addEventListener('click', () => this.hideCloseModal());
+                this.confirmCloseBtn.addEventListener('click', () => this.closeApplication());
+                
+                // Form buttons
+                document.getElementById('addAssetBtn').addEventListener('click', () => this.addAsset());
+                document.getElementById('updateAssetBtn').addEventListener('click', () => this.updateAsset());
+                document.getElementById('clearFormBtn').addEventListener('click', () => this.clearForm());
+                document.getElementById('offHireBtn').addEventListener('click', () => this.markAsOffHired());
+                
+                // SO Search functionality
+                document.getElementById('findSOBtn').addEventListener('click', () => this.searchSO());
+                document.getElementById('soSearchInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.searchSO();
+                    }
+                });
+                document.getElementById('backToHistoryBtn').addEventListener('click', () => this.backToHistory());
+                
+                // Export modal buttons
+                this.exportOkBtn.addEventListener('click', () => {
+                    this.exportModal.classList.remove('active');
+                });
+            }
+            
+            // Show close application modal
+            showCloseModal() {
+                this.closeModal.classList.add('active');
+            }
+            
+            // Hide close application modal
+            hideCloseModal() {
+                this.closeModal.classList.remove('active');
+            }
+            
+            // Close application with data export
+            closeApplication() {
+                // Perform automatic data export
+                const fileName = this.performAutoExport();
+                
+                // Show confirmation message
+                this.showStatus(`Data exported as ${fileName}. Application will now close.`, 'success');
+                
+                // Close the application after a short delay
+                setTimeout(() => {
+                    // For a web application, we can't actually close the window without user interaction
+                    // So we'll just redirect to a blank page or show a message
+                    document.body.innerHTML = `
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #e0e0e0; flex-direction: column; padding: 20px; text-align: center;">
+                            <h2 style="margin-bottom: 20px; color: #fff;">Application Closed</h2>
+                            <p style="margin-bottom: 10px;">Your data has been exported as <strong style="color: #3498db;">${fileName}</strong></p>
+                            <p>You can safely close this tab now.</p>
+                        </div>
+                    `;
+                }, 1000);
+            }
+            
+            // Search SO Number in history
+            searchSO() {
+                const soNumber = document.getElementById('soSearchInput').value.trim();
+                
+                if (!soNumber) {
+                    this.showStatus('Please enter an SO number to search!', 'error');
+                    return;
+                }
+                
+                // Filter history records by SO number
+                const soRecords = this.history.filter(record => 
+                    record.soNumber && record.soNumber.toLowerCase().includes(soNumber.toLowerCase())
+                );
+                
+                if (soRecords.length === 0) {
+                    document.getElementById('emptySoSearch').style.display = 'block';
+                    document.getElementById('soSearchResultsList').innerHTML = '';
+                } else {
+                    document.getElementById('emptySoSearch').style.display = 'none';
+                    this.renderSOSearchResults(soRecords, soNumber);
+                }
+                
+                // Show search results and hide main history
+                document.getElementById('soSearchTerm').textContent = soNumber;
+                document.getElementById('historyMainView').style.display = 'none';
+                document.getElementById('soSearchResults').style.display = 'block';
+                document.getElementById('backButton').style.display = 'block';
+                
+                this.showStatus(`Found ${soRecords.length} records for SO: ${soNumber}`, 'success');
+            }
+            
+            // Render SO search results
+            renderSOSearchResults(soRecords, soNumber) {
+                const resultsList = document.getElementById('soSearchResultsList');
+                resultsList.innerHTML = '';
+                
+                // Group records by asset ID
+                const recordsByAsset = {};
+                soRecords.forEach(record => {
+                    if (!recordsByAsset[record.assetId]) {
+                        recordsByAsset[record.assetId] = [];
+                    }
+                    recordsByAsset[record.assetId].push(record);
+                });
+                
+                // Create result items for each asset
+                Object.keys(recordsByAsset).sort().forEach(assetId => {
+                    const assetRecords = recordsByAsset[assetId];
+                    const firstRecord = assetRecords[0];
+                    const assetHistoryItem = document.createElement('div');
+                    assetHistoryItem.className = 'asset-history-item';
+                    
+                    assetHistoryItem.innerHTML = `
+                        <div class="history-item-header">
+                            <div>${assetId} - ${firstRecord.assetName}</div>
+                            <div class="expand-icon">+</div>
+                        </div>
+                    `;
+                    
+                    // Create history table for this asset
+                    const historyTable = document.createElement('table');
+                    historyTable.className = 'history-detail-table';
+                    historyTable.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>Hire Start Date</th>
+                                <th>Off Hire Date</th>
+                                <th>SO Number</th>
+                                <th>Days Hired</th>
+                                <th>Completed Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${assetRecords.map(record => `
+                                <tr>
+                                    <td>${record.hireStartDate}</td>
+                                    <td>${record.offHireDate}</td>
+                                    <td>${record.soNumber || 'N/A'}</td>
+                                    <td><span class="days-hired">${record.daysHired} days</span></td>
+                                    <td>${record.completedDate}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    `;
+                    
+                    assetHistoryItem.appendChild(historyTable);
+                    
+                    assetHistoryItem.addEventListener('click', (e) => {
+                        if (!e.target.closest('table')) {
+                            const isExpanded = historyTable.classList.contains('active');
+                            const expandIcon = assetHistoryItem.querySelector('.expand-icon');
+                            
+                            if (isExpanded) {
+                                historyTable.classList.remove('active');
+                                expandIcon.textContent = '+';
+                            } else {
+                                historyTable.classList.add('active');
+                                expandIcon.textContent = '−';
+                            }
+                        }
+                    });
+                    
+                    resultsList.appendChild(assetHistoryItem);
+                });
+            }
+            
+            // Back to main history view
+            backToHistory() {
+                document.getElementById('soSearchInput').value = '';
+                document.getElementById('historyMainView').style.display = 'block';
+                document.getElementById('soSearchResults').style.display = 'none';
+                document.getElementById('backButton').style.display = 'none';
+                this.renderHistory();
+            }
+            
+            // Render filter buttons for asset types
+            renderFilterButtons() {
+                const filterButtons = document.getElementById('assetFilterButtons');
+                
+                // Get unique asset types
+                const assetTypes = [...new Set(this.assets.map(asset => asset.name))].sort();
+                
+                // Clear existing buttons
+                filterButtons.innerHTML = '';
+                
+                // Add buttons for each asset type
+                assetTypes.forEach(type => {
+                    const button = document.createElement('button');
+                    button.className = 'btn-secondary';
+                    if (type === this.currentFilter) {
+                        button.classList.add('active');
+                    }
+                    button.setAttribute('data-filter', type);
+                    
+                    // Count available assets for this type
+                    const availableCount = this.assets.filter(asset => 
+                        asset.name === type && asset.status === 'Available'
+                    ).length;
+                    
+                    button.innerHTML = `${type} <span class="asset-count-badge">${availableCount}</span>`;
+                    button.addEventListener('click', () => this.filterAssets(type));
+                    filterButtons.appendChild(button);
+                });
+            }
+            
+            // Render year filter buttons for yearly stats
+            renderYearFilterButtons() {
+                const yearFilterButtons = document.getElementById('yearFilterButtons');
+                
+                // Get unique years from history
+                const years = [...new Set(this.history.map(record => 
+                    new Date(record.hireStartDate).getFullYear()
+                ))].sort((a, b) => b - a);
+                
+                // Add current year if not present
+                const currentYear = new Date().getFullYear();
+                if (!years.includes(currentYear)) {
+                    years.unshift(currentYear);
+                }
+                
+                // Clear existing buttons
+                yearFilterButtons.innerHTML = '';
+                
+                // Add buttons for each year
+                years.forEach(year => {
+                    const button = document.createElement('button');
+                    button.className = 'btn-secondary';
+                    if (year === this.currentYearFilter) {
+                        button.classList.add('active');
+                    }
+                    button.setAttribute('data-year', year);
+                    button.textContent = year;
+                    button.addEventListener('click', () => this.filterYearlyStats(year));
+                    yearFilterButtons.appendChild(button);
+                });
+            }
+            
+            // Set active filter button
+            setActiveFilter(filter) {
+                document.querySelectorAll('#assetFilterButtons button').forEach(button => {
+                    button.classList.remove('active');
+                    if (button.getAttribute('data-filter') === filter) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+            
+            // Set active year filter button
+            setActiveYearFilter(year) {
+                document.querySelectorAll('#yearFilterButtons button').forEach(button => {
+                    button.classList.remove('active');
+                    if (button.getAttribute('data-year') === year.toString()) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+            
+            // Filter assets by type
+            filterAssets(type) {
+                // Toggle filter - if same type is clicked again, remove filter
+                if (this.currentFilter === type) {
+                    this.currentFilter = null;
+                    this.setActiveFilter(null);
+                    this.renderAssets();
+                } else {
+                    this.currentFilter = type;
+                    this.setActiveFilter(type);
+                    const filteredAssets = this.assets.filter(asset => asset.name === type);
+                    this.renderAssets(filteredAssets);
+                }
+            }
+            
+            // Filter yearly stats by year
+            filterYearlyStats(year) {
+                this.currentYearFilter = year;
+                this.setActiveYearFilter(year);
+                this.renderYearlyStats();
+            }
+            
+            // Show asset form and populate with selected asset data
+            showAssetForm() {
+                document.getElementById('assetFormCard').classList.add('active');
+                document.getElementById('mainContentCard').classList.remove('active');
+            }
+            
+            // Add a new asset
+            addAsset() {
+                const asset = this.getFormData();
+                
+                if (!asset.name || !asset.id) {
+                    this.showStatus('Asset Name and Asset ID are required!', 'error');
+                    return;
+                }
+                
+                // Check if asset ID already exists
+                if (this.assets.some(a => a.id === asset.id)) {
+                    this.showStatus('Asset ID already exists!', 'error');
+                    return;
+                }
+                
+                // Calculate status based on dates
+                asset.status = this.calculateStatus(asset.hireStartDate, asset.offHireDate);
+                
+                this.assets.push(asset);
+                
+                // Sort assets by ID after adding new asset
+                this.sortAssetsById();
+                
+                this.saveToLocalStorage();
+                this.renderAssets();
+                this.renderFilterButtons();
+                this.clearForm();
+                this.toggleAssetForm();
+                this.showStatus(`Asset "${asset.name}" added successfully!`, 'success');
+            }
+            
+            // Update an existing asset
+            updateAsset() {
+                if (!this.selectedAssetId) {
+                    this.showStatus('Please select an asset to update!', 'error');
+                    return;
+                }
+                
+                const asset = this.getFormData();
+                
+                if (!asset.name || !asset.id) {
+                    this.showStatus('Asset Name and Asset ID are required!', 'error');
+                    return;
+                }
+                
+                // Check if new asset ID conflicts with other assets (unless it's the same asset)
+                if (asset.id !== this.selectedAssetId && this.assets.some(a => a.id === asset.id)) {
+                    this.showStatus('Asset ID already exists!', 'error');
+                    return;
+                }
+                
+                // Calculate status based on dates
+                asset.status = this.calculateStatus(asset.hireStartDate, asset.offHireDate);
+                
+                // Find and update the asset
+                const index = this.assets.findIndex(a => a.id === this.selectedAssetId);
+                if (index !== -1) {
+                    this.assets[index] = asset;
+                    
+                    // Sort assets by ID after updating
+                    this.sortAssetsById();
+                    
+                    this.saveToLocalStorage();
+                    this.renderAssets();
+                    this.renderFilterButtons();
+                    this.clearForm();
+                    this.toggleAssetForm();
+                    this.showStatus(`Asset "${asset.name}" updated successfully!`, 'success');
+                } else {
+                    this.showStatus('Selected asset not found!', 'error');
+                }
+            }
+            
+            // Mark asset as off-hired and move to history
+            markAsOffHired() {
+                if (!this.selectedAssetId) {
+                    this.showStatus('Please select an asset to mark as off-hired!', 'error');
+                    return;
+                }
+                
+                const assetIndex = this.assets.findIndex(a => a.id === this.selectedAssetId);
+                if (assetIndex === -1) {
+                    this.showStatus('Asset not found!', 'error');
+                    return;
+                }
+                
+                const asset = this.assets[assetIndex];
+                
+                if (!asset.hireStartDate || !asset.offHireDate) {
+                    this.showStatus('Both Hire Start Date and Off Hire Date are required to mark as off-hired!', 'error');
+                    return;
+                }
+                
+                // Calculate days hired (difference between off hire and hire start + 1 day)
+                const hireStart = new Date(asset.hireStartDate);
+                const offHire = new Date(asset.offHireDate);
+                const daysHired = Math.ceil((offHire - hireStart) / (1000 * 60 * 60 * 24)) + 1;
+                
+                // Add to history
+                const historyRecord = {
+                    assetId: asset.id,
+                    assetName: asset.name,
+                    hireStartDate: asset.hireStartDate,
+                    offHireDate: asset.offHireDate,
+                    soNumber: asset.soNumber,
+                    completedDate: new Date().toISOString().split('T')[0],
+                    daysHired: daysHired
+                };
+                
+                this.history.push(historyRecord);
+                this.saveToLocalStorage();
+                
+                // Reset asset dates and status (make available for hire again)
+                this.assets[assetIndex].hireStartDate = '';
+                this.assets[assetIndex].offHireDate = '';
+                this.assets[assetIndex].soNumber = '';
+                this.assets[assetIndex].status = 'Available';
+                
+                this.saveToLocalStorage();
+                this.renderAssets();
+                this.clearForm();
+                this.toggleAssetForm();
+                
+                this.showStatus(`Asset "${asset.name}" marked as off-hired and moved to history!`, 'success');
+            }
+            
+            // Delete the selected asset and move to archives
+            deleteAsset() {
+                if (!this.selectedAssetId) {
+                    this.showStatus('Please select an asset to delete!', 'error');
+                    return;
+                }
+                
+                const asset = this.assets.find(a => a.id === this.selectedAssetId);
+                if (!asset) {
+                    this.showStatus('Asset not found!', 'error');
+                    return;
+                }
+                
+                if (confirm(`Are you sure you want to delete asset "${asset.name}"? It will be moved to archives.`)) {
+                    // Move asset to archives
+                    this.archives.push({
+                        ...asset,
+                        archivedDate: new Date().toISOString().split('T')[0]
+                    });
+                    
+                    // Remove from active assets
+                    this.assets = this.assets.filter(a => a.id !== this.selectedAssetId);
+                    
+                    this.saveToLocalStorage();
+                    this.renderAssets();
+                    this.renderFilterButtons();
+                    this.renderArchives();
+                    this.clearForm();
+                    this.showStatus(`Asset "${asset.name}" deleted and moved to archives!`, 'success');
+                }
+            }
+            
+            // Get form data
+            getFormData() {
+                return {
+                    id: document.getElementById('assetId').value.trim(),
+                    name: document.getElementById('assetName').value.trim(),
+                    hireStartDate: document.getElementById('hireStartDate').value,
+                    offHireDate: document.getElementById('offHireDate').value,
+                    soNumber: document.getElementById('soNumber').value.trim(),
+                    status: ''
+                };
+            }
+            
+            // Populate form with asset data
+            populateForm(asset) {
+                document.getElementById('assetId').value = asset.id;
+                document.getElementById('assetName').value = asset.name;
+                document.getElementById('hireStartDate').value = asset.hireStartDate || '';
+                document.getElementById('offHireDate').value = asset.offHireDate || '';
+                document.getElementById('soNumber').value = asset.soNumber || '';
+                this.selectedAssetId = asset.id;
+            }
+            
+            // Clear the form
+            clearForm() {
+                document.getElementById('assetForm').reset();
+                this.selectedAssetId = null;
+                this.clearSelection();
+                this.showStatus('Form cleared', 'info');
+            }
+            
+            // Clear table selection
+            clearSelection() {
+                document.querySelectorAll('#assetsTableBody tr').forEach(row => {
+                    row.classList.remove('selected');
+                });
+            }
+            
+            // Calculate asset status based on dates
+            calculateStatus(hireStart, offHire) {
+                if (!hireStart) return 'Available';
+                
+                const today = new Date().toISOString().split('T')[0];
+                const hireDate = new Date(hireStart);
+                const todayDate = new Date(today);
+                
+                if (offHire) {
+                    const offDate = new Date(offHire);
+                    if (todayDate >= hireDate && todayDate <= offDate) return 'On Hire';
+                    return 'Available';
+                } else {
+                    return todayDate >= hireDate ? 'On Hire' : 'Available';
+                }
+            }
+            
+            // Render assets to the table
+            renderAssets(assetsToRender = null) {
+                let assets;
+                if (assetsToRender) {
+                    // If specific assets are provided (from filter), use them
+                    assets = assetsToRender;
+                } else {
+                    // Show all assets by default
+                    assets = this.assets;
+                }
+                
+                const tbody = document.getElementById('assetsTableBody');
+                const emptyState = document.getElementById('emptyState');
+                const table = document.getElementById('assetsTable');
+                
+                // Clear the table
+                tbody.innerHTML = '';
+                
+                if (assets.length === 0) {
+                    table.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                
+                table.style.display = 'table';
+                emptyState.style.display = 'none';
+                
+                // Add assets to the table
+                assets.forEach(asset => {
+                    const row = document.createElement('tr');
+                    
+                    // Add data attributes for selection
+                    row.setAttribute('data-asset-id', asset.id);
+                    
+                    // Highlight if selected
+                    if (asset.id === this.selectedAssetId) {
+                        row.classList.add('selected');
+                    }
+                    
+                    // Create table cells
+                    const cells = [
+                        asset.id,
+                        asset.name,
+                        asset.hireStartDate || '-',
+                        asset.offHireDate || '-',
+                        asset.soNumber || '-',
+                        `<span class="status-${asset.status.toLowerCase().replace(' ', '-')}">${asset.status}</span>`,
+                        `<div class="action-buttons">
+                            <button class="btn-warning select-asset" data-id="${asset.id}">Select</button>
+                            <button class="btn-danger delete-asset" data-id="${asset.id}">Delete</button>
+                        </div>`
+                    ];
+                    
+                    cells.forEach(cellContent => {
+                        const cell = document.createElement('td');
+                        cell.innerHTML = cellContent;
+                        row.appendChild(cell);
+                    });
+                    
+                    // Add event listeners for action buttons
+                    const selectBtn = row.querySelector('.select-asset');
+                    const deleteBtn = row.querySelector('.delete-asset');
+                    
+                    selectBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const assetId = selectBtn.getAttribute('data-id');
+                        this.selectAsset(assetId);
+                        this.showAssetForm();
+                    });
+                    
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const assetId = deleteBtn.getAttribute('data-id');
+                        this.selectedAssetId = assetId;
+                        this.deleteAsset();
+                    });
+                    
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Render archives
+            renderArchives() {
+                const archivesList = document.getElementById('archivesList');
+                const emptyArchives = document.getElementById('emptyArchives');
+                
+                // Clear archives list
+                archivesList.innerHTML = '';
+                
+                if (this.archives.length === 0) {
+                    emptyArchives.style.display = 'block';
+                    return;
+                }
+                
+                emptyArchives.style.display = 'none';
+                
+                // Add archived assets to the list
+                this.archives.forEach(asset => {
+                    const archivedAsset = document.createElement('div');
+                    archivedAsset.className = 'archived-asset';
+                    
+                    archivedAsset.innerHTML = `
+                        <div class="history-item-header">
+                            <div><strong>${asset.id}</strong> - ${asset.name}</div>
+                            <div>Archived on: ${asset.archivedDate}</div>
+                        </div>
+                        <div style="margin-top: 10px; color: #aaa;">
+                            Last Hire Period: ${asset.hireStartDate || 'N/A'} to ${asset.offHireDate || 'N/A'}
+                        </div>
+                    `;
+                    
+                    archivesList.appendChild(archivedAsset);
+                });
+            }
+            
+            // Render history
+            renderHistory() {
+                const assetHistoryList = document.getElementById('assetHistoryList');
+                const emptyHistory = document.getElementById('emptyHistory');
+                
+                // Clear history list
+                assetHistoryList.innerHTML = '';
+                
+                if (this.history.length === 0) {
+                    emptyHistory.style.display = 'block';
+                    return;
+                }
+                
+                emptyHistory.style.display = 'none';
+                
+                // Get unique asset IDs from history and sort them
+                const uniqueAssetIds = [...new Set(this.history.map(record => record.assetId))].sort();
+                
+                // Create asset list
+                uniqueAssetIds.forEach(assetId => {
+                    const assetRecord = this.history.find(record => record.assetId === assetId);
+                    const assetHistoryItem = document.createElement('div');
+                    assetHistoryItem.className = 'asset-history-item';
+                    
+                    const isExpanded = this.expandedHistoryItems.has(assetId);
+                    
+                    assetHistoryItem.innerHTML = `
+                        <div class="history-item-header">
+                            <div>${assetId} - ${assetRecord.assetName}</div>
+                            <div class="expand-icon">${isExpanded ? '−' : '+'}</div>
+                        </div>
+                    `;
+                    
+                    // Create history table for this asset
+                    const historyTable = document.createElement('table');
+                    historyTable.className = `history-detail-table ${isExpanded ? 'active' : ''}`;
+                    historyTable.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>Hire Start Date</th>
+                                <th>Off Hire Date</th>
+                                <th>SO Number</th>
+                                <th>Days Hired</th>
+                                <th>Completed Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${this.getAssetHistoryRows(assetId)}
+                        </tbody>
+                    `;
+                    
+                    assetHistoryItem.appendChild(historyTable);
+                    
+                    assetHistoryItem.addEventListener('click', (e) => {
+                        // Don't toggle if clicking on the table
+                        if (!e.target.closest('table')) {
+                            this.toggleAssetHistory(assetId, assetHistoryItem, historyTable);
+                        }
+                    });
+                    
+                    assetHistoryList.appendChild(assetHistoryItem);
+                });
+            }
+            
+            // Render yearly hire statistics
+            renderYearlyStats() {
+                const yearlyStatsBody = document.getElementById('yearlyStatsBody');
+                const emptyYearlyStats = document.getElementById('emptyYearlyStats');
+                const table = document.getElementById('yearlyStatsTable');
+                const circularStatsContainer = document.getElementById('circularStatsContainer');
+                
+                // Clear the table
+                yearlyStatsBody.innerHTML = '';
+                
+                // Calculate stats for the selected year
+                const yearlyStats = this.calculateYearlyStats();
+                
+                if (yearlyStats.length === 0) {
+                    table.style.display = 'none';
+                    emptyYearlyStats.style.display = 'block';
+                    circularStatsContainer.innerHTML = '<div class="empty-state"><p>No hire history found for the selected year.</p></div>';
+                    return;
+                }
+                
+                table.style.display = 'table';
+                emptyYearlyStats.style.display = 'none';
+                
+                // Group stats by asset name
+                const groupedStats = this.groupStatsByAssetName(yearlyStats);
+                
+                // Add grouped stats to the table
+                Object.keys(groupedStats).sort().forEach(assetName => {
+                    const group = groupedStats[assetName];
+                    const isCollapsed = this.collapsedGroups.has(assetName);
+                    
+                    // Add group header row
+                    const headerRow = document.createElement('tr');
+                    headerRow.className = `asset-group-header ${isCollapsed ? 'collapsed' : 'expanded'}`;
+                    headerRow.setAttribute('data-group-name', assetName);
+                    headerRow.innerHTML = `
+                        <td colspan="4">
+                            <span class="group-toggle"></span>
+                            ${assetName} (${group.assets.length} assets)
+                        </td>
+                    `;
+                    yearlyStatsBody.appendChild(headerRow);
+                    
+                    // Add summary row for the group
+                    const summaryRow = document.createElement('tr');
+                    summaryRow.className = `asset-detail-row ${isCollapsed ? 'collapsed' : ''}`;
+                    summaryRow.innerHTML = `
+                        <td><strong>${assetName} - Total</strong></td>
+                        <td><strong>${group.totalDaysHired}</strong></td>
+                        <td><strong>${group.hirePeriods}</strong></td>
+                        <td><strong>${group.assets.length}</strong></td>
+                    `;
+                    yearlyStatsBody.appendChild(summaryRow);
+                    
+                    // Add individual asset rows
+                    group.assets.forEach(asset => {
+                        const row = document.createElement('tr');
+                        row.className = `asset-detail-row ${isCollapsed ? 'collapsed' : ''}`;
+                        row.innerHTML = `
+                            <td style="padding-left: 30px;">${asset.assetId}</td>
+                            <td>${asset.totalDaysHired}</td>
+                            <td>${asset.hirePeriods}</td>
+                            <td>1</td>
+                        `;
+                        yearlyStatsBody.appendChild(row);
+                    });
+                });
+                
+                // Add event listeners for group headers
+                this.setupGroupToggleListeners();
+                
+                // Render circular stats
+                this.renderCircularStats(yearlyStats);
+                
+                // Render year filter buttons
+                this.renderYearFilterButtons();
+            }
+            
+            // Setup event listeners for group toggle functionality
+            setupGroupToggleListeners() {
+                document.querySelectorAll('.asset-group-header').forEach(header => {
+                    header.addEventListener('click', (e) => {
+                        const groupName = header.getAttribute('data-group-name');
+                        this.toggleAssetGroup(groupName, header);
+                    });
+                });
+            }
+            
+            // Toggle asset group collapse/expand state
+            toggleAssetGroup(groupName, headerElement) {
+                if (this.collapsedGroups.has(groupName)) {
+                    // Expand the group
+                    this.collapsedGroups.delete(groupName);
+                    headerElement.classList.remove('collapsed');
+                    headerElement.classList.add('expanded');
+                } else {
+                    // Collapse the group
+                    this.collapsedGroups.add(groupName);
+                    headerElement.classList.remove('expanded');
+                    headerElement.classList.add('collapsed');
+                }
+                
+                // Toggle visibility of detail rows
+                const rows = document.querySelectorAll(`.asset-group-header[data-group-name="${groupName}"] ~ .asset-detail-row`);
+                rows.forEach(row => {
+                    if (this.collapsedGroups.has(groupName)) {
+                        row.classList.add('collapsed');
+                    } else {
+                        row.classList.remove('collapsed');
+                    }
+                });
+            }
+            
+            // Group stats by asset name
+            groupStatsByAssetName(yearlyStats) {
+                const groupedStats = {};
+                
+                yearlyStats.forEach(stat => {
+                    if (!groupedStats[stat.assetName]) {
+                        groupedStats[stat.assetName] = {
+                            totalDaysHired: 0,
+                            hirePeriods: 0,
+                            assets: []
+                        };
+                    }
+                    
+                    groupedStats[stat.assetName].totalDaysHired += stat.totalDaysHired;
+                    groupedStats[stat.assetName].hirePeriods += stat.hirePeriods;
+                    groupedStats[stat.assetName].assets.push(stat);
+                });
+                
+                return groupedStats;
+            }
+            
+            // Render circular stats for asset groups
+            renderCircularStats(yearlyStats) {
+                const circularStatsContainer = document.getElementById('circularStatsContainer');
+                
+                // Clear container
+                circularStatsContainer.innerHTML = '';
+                
+                // Group stats by asset type
+                const statsByType = {};
+                yearlyStats.forEach(stat => {
+                    const assetType = stat.assetName;
+                    if (!statsByType[assetType]) {
+                        statsByType[assetType] = {
+                            totalDays: 0,
+                            hirePeriods: 0,
+                            assets: []
+                        };
+                    }
+                    statsByType[assetType].totalDays += stat.totalDaysHired;
+                    statsByType[assetType].hirePeriods += stat.hirePeriods;
+                    statsByType[assetType].assets.push(stat.assetId);
+                });
+                
+                // Calculate total days for all asset types
+                const totalDaysAll = Object.values(statsByType).reduce((sum, type) => sum + type.totalDays, 0);
+                
+                // Define colors for different asset types
+                const colors = [
+                    '#3498db', '#27ae60', '#e74c3c', '#f39c12', 
+                    '#9b59b6', '#1abc9c', '#d35400', '#34495e'
+                ];
+                
+                // Create circular stats for each asset type
+                Object.keys(statsByType).forEach((type, index) => {
+                    const typeStats = statsByType[type];
+                    const percentage = totalDaysAll > 0 ? (typeStats.totalDays / totalDaysAll) * 100 : 0;
+                    const color = colors[index % colors.length];
+                    
+                    const circularStat = document.createElement('div');
+                    circularStat.className = 'circular-stat';
+                    circularStat.innerHTML = `
+                        <div class="circular-progress" style="--color: ${color}; --percentage: ${percentage}">
+                            <div class="circular-value">${typeStats.totalDays}</div>
+                        </div>
+                        <div class="circular-label">${type}</div>
+                        <div class="circular-days">${typeStats.assets.length} assets</div>
+                    `;
+                    
+                    circularStatsContainer.appendChild(circularStat);
+                });
+            }
+            
+            // Calculate yearly hire statistics
+            calculateYearlyStats() {
+                const stats = {};
+                
+                // Filter history records for the selected year
+                const yearRecords = this.history.filter(record => {
+                    const hireYear = new Date(record.hireStartDate).getFullYear();
+                    return hireYear === this.currentYearFilter;
+                });
+                
+                // Calculate stats for each asset
+                yearRecords.forEach(record => {
+                    if (!stats[record.assetId]) {
+                        stats[record.assetId] = {
+                            assetId: record.assetId,
+                            assetName: record.assetName,
+                            totalDaysHired: 0,
+                            hirePeriods: 0
+                        };
+                    }
+                    
+                    stats[record.assetId].totalDaysHired += record.daysHired;
+                    stats[record.assetId].hirePeriods += 1;
+                });
+                
+                // Convert to array and sort by asset ID
+                return Object.values(stats).sort((a, b) => a.assetId.localeCompare(b.assetId));
+            }
+            
+            // Get HTML rows for asset history
+            getAssetHistoryRows(assetId) {
+                const assetHistory = this.history.filter(record => record.assetId === assetId);
+                return assetHistory.map(record => `
+                    <tr>
+                        <td>${record.hireStartDate}</td>
+                        <td>${record.offHireDate}</td>
+                        <td>${record.soNumber || 'N/A'}</td>
+                        <td><span class="days-hired">${record.daysHired} days</span></td>
+                        <td>${record.completedDate}</td>
+                    </tr>
+                `).join('');
+            }
+            
+            // Toggle asset history expansion
+            toggleAssetHistory(assetId, historyItem, historyTable) {
+                const isExpanded = this.expandedHistoryItems.has(assetId);
+                const expandIcon = historyItem.querySelector('.expand-icon');
+                
+                if (isExpanded) {
+                    this.expandedHistoryItems.delete(assetId);
+                    historyTable.classList.remove('active');
+                    expandIcon.textContent = '+';
+                } else {
+                    this.expandedHistoryItems.add(assetId);
+                    historyTable.classList.add('active');
+                    expandIcon.textContent = '−';
+                }
+            }
+            
+            // Select an asset (populate form)
+            selectAsset(assetId) {
+                const asset = this.assets.find(a => a.id === assetId);
+                if (asset) {
+                    this.populateForm(asset);
+                    this.showStatus(`Selected asset: ${asset.name}`, 'info');
+                    
+                    // Add visual selection indicator
+                    this.clearSelection();
+                    document.querySelectorAll('#assetsTableBody tr').forEach(row => {
+                        if (row.getAttribute('data-asset-id') === assetId) {
+                            row.classList.add('selected');
+                        }
+                    });
+                }
+            }
+            
+            // Show status message
+            showStatus(message, type = 'info') {
+                const statusBar = document.getElementById('statusBar');
+                statusBar.textContent = message;
+                
+                // Reset classes
+                statusBar.className = 'status-bar';
+                
+                // Add type-specific class
+                if (type === 'error') {
+                    statusBar.classList.add('status-error');
+                } else if (type === 'success') {
+                    statusBar.classList.add('status-success');
+                } else if (type === 'info') {
+                    statusBar.classList.add('status-info');
+                }
+                
+                // Auto-clear success messages after 5 seconds
+                if (type === 'success' || type === 'info') {
+                    setTimeout(() => {
+                        if (statusBar.textContent === message) {
+                            statusBar.className = 'status-bar';
+                            statusBar.textContent = 'Ready';
+                        }
+                    }, 5000);
+                }
+            }
+        }
+
+        // Initialize the application when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new AssetTracker();
+        });
+    </script>
+</body>
+</html>
